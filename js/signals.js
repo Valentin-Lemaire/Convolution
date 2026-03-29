@@ -1,0 +1,18 @@
+export const SIGNALS = {
+  rect:   { name: 'Porte (rect)',     p1: { name: 'largeur', min: 0.2, max: 4, val: 1 },
+            fn: (t, w) => Math.abs(t) <= w/2 ? 1 : 0 },
+  tri:    { name: 'Triangle',         p1: { name: 'largeur', min: 0.2, max: 4, val: 1.5 },
+            fn: (t, w) => { const v = 1 - Math.abs(t)/w; return v > 0 ? v : 0; } },
+  gauss:  { name: 'Gaussienne',       p1: { name: 'σ (étalement)', min: 0.2, max: 2, val: 0.8 },
+            fn: (t, s) => Math.exp(-t*t/(2*s*s)) },
+  exp:    { name: 'Exponentielle',    p1: { name: 'λ (décroissance)', min: 0.2, max: 3, val: 1 },
+            fn: (t, l) => t >= 0 ? Math.exp(-l*t) : 0 },
+  sin:    { name: 'Sinusoïde',        p1: { name: 'fréquence', min: 0.3, max: 4, val: 1.5 },
+            fn: (t, f) => (t >= -3 && t <= 3) ? Math.sin(2*Math.PI*f*t/3) : 0 },
+  step:   { name: 'Échelon (Heaviside)', p1: { name: 'décalage', min: -2, max: 2, val: 0 },
+            fn: (t, d) => t >= d ? 1 : 0 },
+  pulse:  { name: 'Double impulsion', p1: { name: 'espacement', min: 0.3, max: 3, val: 1 },
+            fn: (t, s) => (Math.abs(t - s/2) < 0.25 || Math.abs(t + s/2) < 0.25) ? 1 : 0 },
+  ramp:   { name: 'Rampe bornée',     p1: { name: 'durée', min: 0.5, max: 4, val: 2 },
+            fn: (t, d) => t >= 0 && t <= d ? t/d : 0 },
+};

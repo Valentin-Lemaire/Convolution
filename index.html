@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convolution Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Convolution Explorer</h1>
+  <p>(f ★ g)(t) = ∫ f(τ) · g(t − τ) dτ</p>
+</header>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside>
+    <div>
+      <div class="section-title">Exemples</div>
+      <div class="examples-grid" id="examples-grid"></div>
+    </div>
+
+    <div>
+      <div class="section-title">Signaux</div>
+      <div class="signal-block">
+        <div class="signal-label"><span class="dot dot-f"></span> f(t) — Signal</div>
+        <select id="sel-f"></select>
+        <div class="param-row" id="param-f1-row">
+          <div class="param-header"><span id="param-f1-name">largeur</span><span id="param-f1-val">1.0</span></div>
+          <input type="range" id="param-f1" min="0.2" max="3" step="0.05" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="signal-block">
+        <div class="signal-label"><span class="dot dot-g"></span> g(t) — Noyau / Filtre</div>
+        <select id="sel-g"></select>
+        <div class="param-row" id="param-g1-row">
+          <div class="param-header"><span id="param-g1-name">largeur</span><span id="param-g1-val">1.0</span></div>
+          <input type="range" id="param-g1" min="0.2" max="3" step="0.05" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Affichage</div>
+      <div class="toggle-row">
+        <div class="toggle-item">
+          <label><span class="dot dot-f"></span> f(τ)</label>
+          <label class="switch"><input type="checkbox" id="show-f" checked><span class="slider-sw"></span></label>
+        </div>
+        <div class="toggle-item">
+          <label><span class="dot dot-g"></span> g(t−τ) glissant</label>
+          <label class="switch"><input type="checkbox" id="show-g" checked><span class="slider-sw"></span></label>
+        </div>
+        <div class="toggle-item">
+          <label><span style="width:8px;height:8px;background:var(--accent-overlap);border:1px solid var(--accent-out);border-radius:2px;display:inline-block;"></span> Chevauchement</label>
+          <label class="switch"><input type="checkbox" id="show-overlap" checked><span class="slider-sw"></span></label>
+        </div>
+        <div class="toggle-item">
+          <label><span class="dot dot-out"></span> Résultat</label>
+          <label class="switch"><input type="checkbox" id="show-result" checked><span class="slider-sw"></span></label>
+        </div>
+        <div class="toggle-item">
+          <label>Grille</label>
+          <label class="switch"><input type="checkbox" id="show-grid" checked><span class="slider-sw"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Vitesse animation</div>
+      <div class="speed-row">
+        <button class="speed-btn" data-speed="0.3">×0.3</button>
+        <button class="speed-btn active" data-speed="1">×1</button>
+        <button class="speed-btn" data-speed="2">×2</button>
+        <button class="speed-btn" data-speed="4">×4</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main>
+    <div class="panels">
+      <div class="panel" id="panel-f">
+        <div class="panel-label"><span class="dot dot-f"></span> f(τ) &nbsp;+&nbsp; <span class="dot dot-g"></span> g(t−τ)</div>
+        <canvas id="cv-top"></canvas>
+      </div>
+      <div class="panel" id="panel-out">
+        <div class="panel-label"><span class="dot dot-out"></span> (f ★ g)(t) — résultat cumulé</div>
+        <canvas id="cv-bot"></canvas>
+      </div>
+    </div>
+
+    <div class="playbar">
+      <button class="play-btn" id="play-btn">▶</button>
+      <div class="progress-wrap">
+        <input type="range" id="progress-slider" min="-4" max="8" step="0.05" value="-4">
+        <div class="progress-labels"><span>t = −4</span><span id="t-now">t = 0.00</span><span>t = 8</span></div>
+      </div>
+      <div class="stat-pills">
+        <div class="stat-pill"><span class="lbl">t courant</span><span class="val" id="stat-t">0.00</span></div>
+        <div class="stat-pill"><span class="lbl">f(t)</span><span class="val" id="stat-f">0.00</span></div>
+        <div class="stat-pill"><span class="lbl">g(−t)</span><span class="val" id="stat-g">0.00</span></div>
+        <div class="stat-pill"><span class="lbl">(f★g)(t)</span><span class="val" id="stat-conv">0.00</span></div>
+      </div>
+    </div>
+
+    <div class="formula-bar">
+      <span id="formula-text" class="eq">(f ★ g)(t) = ∫ f(τ) · g(t − τ) dτ</span>
+      <span class="sep">|</span>
+      <span id="interp-text">Glisse le curseur ou lance l'animation</span>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
