@@ -28,17 +28,15 @@ function drawPanel(canvas, ctx, drawFn) {
   const toX = t => PAD_L + (t - RANGE_MIN) / (RANGE_MAX - RANGE_MIN) * pw;
   const toY = (v, vmax) => PAD_T + ph/2 - (v / vmax) * (ph/2 - 4*dpr);
 
-  if (state.showGrid) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-    ctx.lineWidth = dpr * 0.5;
-    for (let t = -4; t <= 8; t += 2) {
-      const x = toX(t);
-      ctx.beginPath(); ctx.moveTo(x, PAD_T); ctx.lineTo(x, PAD_T + ph); ctx.stroke();
-    }
-    for (let v = -1; v <= 1; v += 0.5) {
-      const y = toY(v, 1.2);
-      ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(PAD_L + pw, y); ctx.stroke();
-    }
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = dpr * 0.5;
+  for (let t = -4; t <= 8; t += 2) {
+    const x = toX(t);
+    ctx.beginPath(); ctx.moveTo(x, PAD_T); ctx.lineTo(x, PAD_T + ph); ctx.stroke();
+  }
+  for (let v = -1; v <= 1; v += 0.5) {
+    const y = toY(v, 1.2);
+    ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(PAD_L + pw, y); ctx.stroke();
   }
 
   ctx.strokeStyle = 'rgba(255,255,255,0.2)';
@@ -92,29 +90,27 @@ export function render() {
     const y0 = toY(0, vmax);
     const xt = toX(t);
 
-    if (state.showOverlap) {
-      ctx.save();
-      const grad = ctx.createLinearGradient(0, PT, 0, PT + ph);
-      grad.addColorStop(0, 'rgba(255,112,67,0.28)');
-      grad.addColorStop(1, 'rgba(255,112,67,0.05)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      let started = false;
-      for (let i = 0; i < tArr.length; i++) {
-        const v = Math.min(Math.abs(fVals[i]), Math.abs(gShifted[i])) * Math.sign(fVals[i] * gShifted[i] >= 0 ? 1 : -1);
-        const x = toX(tArr[i]);
-        const y = toY(v, vmax);
-        if (!started) { ctx.moveTo(x, y0); ctx.lineTo(x, y); started = true; }
-        else ctx.lineTo(x, y);
-      }
-      ctx.lineTo(toX(tArr[tArr.length-1]), y0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+    ctx.save();
+    const grad = ctx.createLinearGradient(0, PT, 0, PT + ph);
+    grad.addColorStop(0, 'rgba(255,112,67,0.28)');
+    grad.addColorStop(1, 'rgba(255,112,67,0.05)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i < tArr.length; i++) {
+      const v = Math.min(Math.abs(fVals[i]), Math.abs(gShifted[i])) * Math.sign(fVals[i] * gShifted[i] >= 0 ? 1 : -1);
+      const x = toX(tArr[i]);
+      const y = toY(v, vmax);
+      if (!started) { ctx.moveTo(x, y0); ctx.lineTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
     }
+    ctx.lineTo(toX(tArr[tArr.length-1]), y0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
 
-    if (state.showF) drawCurve(ctx, tArr, fVals, vmax, 'rgba(74,158,255,0.9)', 1.5, dpr, toX, toY);
-    if (state.showG) drawCurve(ctx, tArr, gShifted, vmax, 'rgba(61,220,151,0.9)', 1.5, dpr, toX, toY);
+    drawCurve(ctx, tArr, fVals, vmax, 'rgba(74,158,255,0.9)', 1.5, dpr, toX, toY);
+    drawCurve(ctx, tArr, gShifted, vmax, 'rgba(61,220,151,0.9)', 1.5, dpr, toX, toY);
 
     ctx.strokeStyle = 'rgba(255,112,67,0.5)';
     ctx.lineWidth = dpr;
@@ -131,8 +127,6 @@ export function render() {
   });
 
   drawPanel(cvBot, ctxs[1], (ctx, W, H, toX, toY, pw, ph, PL, PT, dpr) => {
-    if (!state.showResult) return;
-
     const xt = toX(t);
     const y0 = toY(0, vmax);
 

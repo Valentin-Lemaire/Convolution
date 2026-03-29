@@ -1,6 +1,5 @@
 import { state } from './state.js';
 import { SIGNALS } from './signals.js';
-import { PRESETS } from './presets.js';
 import { precompute } from './math.js';
 import { resize, render } from './draw.js';
 
@@ -32,27 +31,6 @@ function applySignalParams() {
   document.getElementById('param-g1').value = state.p1g;
   document.getElementById('param-g1-name').textContent = sg.p1.name;
   document.getElementById('param-g1-val').textContent = state.p1g.toFixed(2);
-}
-
-function buildPresets() {
-  const grid = document.getElementById('examples-grid');
-  PRESETS.forEach((p, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'example-btn' + (i === 0 ? ' active' : '');
-    btn.innerHTML = `<div class="ex-name">${p.name}</div><div class="ex-desc">${p.desc}</div>`;
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.example-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.fKey = p.f; state.gKey = p.g;
-      state.p1f = p.p1f; state.p1g = p.p1g;
-      document.getElementById('sel-f').value = p.f;
-      document.getElementById('sel-g').value = p.g;
-      applySignalParams();
-      document.getElementById('interp-text').textContent = p.interp;
-      precompute(); render();
-    });
-    grid.appendChild(btn);
-  });
 }
 
 function animate(ts) {
@@ -115,15 +93,6 @@ function wireEvents() {
     precompute(); render();
   });
 
-  ['show-f','show-g','show-overlap','show-result','show-grid'].forEach(id => {
-    document.getElementById(id).addEventListener('change', e => {
-      const key = id.replace('show-','show').replace(/-([a-z])/g, (_,c) => c.toUpperCase());
-      const map = {'showf':'showF','showg':'showG','showoverlap':'showOverlap','showresult':'showResult','showgrid':'showGrid'};
-      state[map[key.toLowerCase()]] = e.target.checked;
-      render();
-    });
-  });
-
   document.querySelectorAll('.speed-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
@@ -143,7 +112,6 @@ function wireEvents() {
 
 export function init() {
   populateSelects();
-  buildPresets();
   applySignalParams();
   wireEvents();
   resize();
